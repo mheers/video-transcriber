@@ -1,0 +1,1 @@
+- [ ] transcribe first video from ../S01/S01E01.mp4
