@@ -3,7 +3,7 @@ import sys
 import torch
 import cv2
 import easyocr
-from moviepy.editor import VideoFileClip
+from moviepy import VideoFileClip
 from faster_whisper import WhisperModel
 from pyannote.audio import Pipeline
 import json
@@ -37,7 +37,7 @@ class VideoTranscriber:
 
     def diarize(self, audio_path, hf_token):
         print(f"Diarizing {audio_path}...")
-        pipeline = Pipeline.from_pretrained("pyannote/speaker-diarization-3.1", use_auth_token=hf_token)
+        pipeline = Pipeline.from_pretrained("pyannote/speaker-diarization-3.1", token=hf_token)
         pipeline.to(torch.device(self.device))
         
         diarization = pipeline(audio_path)
