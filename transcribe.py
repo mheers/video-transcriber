@@ -42,6 +42,10 @@ class VideoTranscriber:
         
         diarization = pipeline(audio_path)
         
+        # Handle pyannote-audio 4.x DiarizeOutput
+        if hasattr(diarization, "speaker_diarization"):
+            diarization = diarization.speaker_diarization
+        
         speaker_segments = []
         for turn, _, speaker in diarization.itertracks(yield_label=True):
             speaker_segments.append({
